@@ -2,7 +2,13 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* CIAH brand primitives */
+  /* CIAH brand primitives — current provisional identity. */
+  --ciah-brand-green: #56A446;
+  --ciah-brand-gray: #3C3C38;
+  --ciah-brand-green-dark: #36732D;
+  --ciah-brand-green-darker: #295923;
+  --ciah-brand-green-soft: color-mix(in srgb, var(--ciah-brand-green) 10%, var(--ciah-white));
+  --ciah-brand-gray-on-green: color-mix(in srgb, var(--ciah-brand-gray) 44%, var(--ciah-black));
   --ciah-lime: #F1FF9C;
   --ciah-purple: #CFA8FF;
   --ciah-olive: #7E9026;
@@ -34,26 +40,26 @@
   /* Theme roles: components consume these, not raw light/dark colors */
   --ciah-color-bg: var(--ciah-white);
   --ciah-color-surface: var(--ciah-white);
-  --ciah-color-surface-soft: var(--ciah-gray-050);
+  --ciah-color-surface-soft: var(--ciah-brand-green-soft);
   --ciah-color-panel: var(--ciah-gray-100);
   --ciah-color-control: var(--ciah-gray-100);
   --ciah-color-control-hover: var(--ciah-gray-200);
-  --ciah-color-text: var(--ciah-ink);
-  --ciah-color-text-strong: var(--ciah-black);
-  --ciah-color-text-secondary: var(--ciah-gray-800);
-  --ciah-color-text-muted: var(--ciah-gray-600);
+  --ciah-color-text: var(--ciah-brand-gray);
+  --ciah-color-text-strong: var(--ciah-brand-gray);
+  --ciah-color-text-secondary: var(--ciah-brand-gray);
+  --ciah-color-text-muted: color-mix(in srgb, var(--ciah-brand-gray) 76%, var(--ciah-white));
   --ciah-color-text-subtle: var(--ciah-gray-400);
   --ciah-color-border: var(--ciah-gray-200);
   --ciah-color-border-strong: var(--ciah-gray-300);
-  --ciah-color-action-bg: var(--ciah-black);
+  --ciah-color-action-bg: var(--ciah-brand-green-dark);
   --ciah-color-action-fg: var(--ciah-white);
-  --ciah-color-action-hover: color-mix(in srgb, var(--ciah-black) 88%, var(--ciah-white));
+  --ciah-color-action-hover: var(--ciah-brand-green-darker);
   --ciah-color-backdrop: rgba(17,17,17,.42);
 
   /* Compatibility semantic aliases */
   --ciah-color-primary: var(--ciah-color-action-bg);
   --ciah-color-primary-strong: var(--ciah-color-action-bg);
-  --ciah-color-accent: var(--ciah-color-control);
+  --ciah-color-accent: var(--ciah-brand-green);
   --ciah-color-action: var(--ciah-color-action-bg);
 
   /* State surfaces */
@@ -66,9 +72,9 @@
   --ciah-lime-soft: color-mix(in srgb, var(--ciah-lime) 28%, var(--ciah-white));
   --ciah-purple-soft: color-mix(in srgb, var(--ciah-purple) 24%, var(--ciah-white));
 
-  /* Existing CIAH fonts only */
-  --ciah-font-ui: "Roboto", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ciah-font-display: "Englebert", "Poor Story", var(--ciah-font-ui);
+  /* Typography: Quattrocento Sans, bundled locally. */
+  --ciah-font-ui: "Quattrocento Sans", sans-serif;
+  --ciah-font-display: var(--ciah-font-ui);
   --ciah-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale */
@@ -148,19 +154,19 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --ciah-color-bg: var(--ciah-black);
-  --ciah-color-surface: color-mix(in srgb, var(--ciah-black) 94%, var(--ciah-white));
-  --ciah-color-surface-soft: color-mix(in srgb, var(--ciah-black) 97%, var(--ciah-white));
-  --ciah-color-panel: color-mix(in srgb, var(--ciah-black) 90%, var(--ciah-white));
-  --ciah-color-control: color-mix(in srgb, var(--ciah-black) 88%, var(--ciah-white));
-  --ciah-color-control-hover: color-mix(in srgb, var(--ciah-black) 82%, var(--ciah-white));
+  --ciah-color-bg: var(--ciah-brand-gray);
+  --ciah-color-surface: color-mix(in srgb, var(--ciah-brand-gray) 94%, var(--ciah-white));
+  --ciah-color-surface-soft: color-mix(in srgb, var(--ciah-brand-gray) 97%, var(--ciah-white));
+  --ciah-color-panel: color-mix(in srgb, var(--ciah-brand-gray) 90%, var(--ciah-white));
+  --ciah-color-control: color-mix(in srgb, var(--ciah-brand-gray) 88%, var(--ciah-white));
+  --ciah-color-control-hover: color-mix(in srgb, var(--ciah-brand-gray) 82%, var(--ciah-white));
   --ciah-color-text: var(--ciah-gray-100);
   --ciah-color-text-strong: var(--ciah-white);
   --ciah-color-text-secondary: var(--ciah-gray-300);
   --ciah-color-text-muted: var(--ciah-gray-400);
   --ciah-color-text-subtle: var(--ciah-gray-600);
-  --ciah-color-border: color-mix(in srgb, var(--ciah-black) 84%, var(--ciah-white));
-  --ciah-color-border-strong: color-mix(in srgb, var(--ciah-black) 76%, var(--ciah-white));
+  --ciah-color-border: color-mix(in srgb, var(--ciah-brand-gray) 84%, var(--ciah-white));
+  --ciah-color-border-strong: color-mix(in srgb, var(--ciah-brand-gray) 76%, var(--ciah-white));
   --ciah-color-action-bg: var(--ciah-white);
   --ciah-color-action-fg: var(--ciah-black);
   --ciah-color-action-hover: var(--ciah-gray-200);
@@ -185,11 +191,32 @@
 
 /* CIAH public title roles and flat mockup surfaces. */
 :root{
-  --ciah-heading-weight:var(--ciah-weight-medium);
+  --ciah-heading-weight:var(--ciah-weight-bold);
   --ciah-heading-section:clamp(2rem,3.25vw,3.15rem);
-  --ciah-heading-hero:clamp(2.65rem,4.4vw,4.5rem);
+  --ciah-heading-hero:clamp(2.65rem,4.3vw,4.5rem);
+  --ciah-motion-disclosure: 340ms;
+  --ciah-motion-ticker: 19s;
   --ciah-font-display:var(--ciah-font-ui);
   --ciah-shadow-xs:none;--ciah-shadow-sm:none;--ciah-shadow-md:none;
 }
 
 @media(max-width:36rem){:root{--ciah-gutter:var(--ciah-space-5)}}
+
+/* Brand theme: exact green background; deeper gray on small type for contrast.
+   Button actions retain the accessible darker brand green. */
+[data-theme="brand"] {
+  color-scheme: light;
+  --ciah-color-bg: var(--ciah-brand-green);
+  --ciah-color-surface: var(--ciah-brand-green);
+  --ciah-color-surface-soft: color-mix(in srgb, var(--ciah-brand-green) 90%, var(--ciah-white));
+  --ciah-color-panel: var(--ciah-color-surface-soft);
+  --ciah-color-text: var(--ciah-brand-gray-on-green);
+  --ciah-color-text-strong: var(--ciah-brand-gray);
+  --ciah-color-text-secondary: var(--ciah-brand-gray-on-green);
+  --ciah-color-text-muted: var(--ciah-brand-gray-on-green);
+  --ciah-color-border: color-mix(in srgb, var(--ciah-brand-gray) 34%, var(--ciah-brand-green));
+  --ciah-color-border-strong: color-mix(in srgb, var(--ciah-brand-gray) 70%, var(--ciah-brand-green));
+  --ciah-color-action-bg: var(--ciah-brand-green-dark);
+  --ciah-color-action-fg: var(--ciah-white);
+  --ciah-color-action-hover: var(--ciah-brand-green-darker);
+}
